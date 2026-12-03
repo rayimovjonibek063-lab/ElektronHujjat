@@ -1,0 +1,9 @@
+﻿Flask
+Flask-SQLAlchemy
+Flask-Migrate
+PyMuPDF
+python-docx
+reportlab
+gunicorn
+pytest
+requests
