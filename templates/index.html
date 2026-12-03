@@ -1,0 +1,89 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Bosh sahifa | E-Hujjat{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Elektron hujjat aylanish tizimi</h1>
+        <p>Hujjatlarni yuklang, ro‘yxatdan o‘tkazing va tez toping.</p>
+        <a class="button" href="{{ url_for('upload_document') }}">
+            + Yangi hujjat yuklash
+        </a>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Hujjatlarni qidirish</h2>
+
+    <form method="GET" action="{{ url_for('index') }}" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Hujjat nomi yoki raqamini kiriting..."
+            value="{{ search }}"
+        >
+        <button class="button" type="submit">Qidirish</button>
+        <a class="button secondary" href="{{ url_for('index') }}">Tozalash</a>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Ro‘yxatga olingan hujjatlar</h2>
+
+    {% if documents %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Hujjat raqami</th>
+                    <th>Nomi</th>
+                    <th>Fayl turi</th>
+                    <th>Yuklangan sana</th>
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for document in documents %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ document.document_number }}</td>
+                    <td>{{ document.title }}</td>
+                    <td>{{ document.file_type|upper }}</td>
+                    <td>{{ document.uploaded_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                    <td class="actions">
+                        <a class="small-button"
+                           href="{{ url_for('document_detail', document_id=document.id) }}">
+                            Ko‘rish
+                        </a>
+
+                        <a class="small-button secondary"
+                           href="{{ url_for('download_document', document_id=document.id) }}">
+                            Yuklab olish
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_document', document_id=document.id) }}"
+                              onsubmit="return confirm('Hujjatni o‘chirishni tasdiqlaysizmi?');">
+                            <button class="small-button danger" type="submit">
+                                O‘chirish
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Hozircha hujjatlar mavjud emas</h3>
+            <p>Birinchi hujjatingizni yuklash orqali boshlang.</p>
+            <a class="button" href="{{ url_for('upload_document') }}">
+                Hujjat yuklash
+            </a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
