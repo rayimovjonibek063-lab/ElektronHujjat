@@ -1,0 +1,65 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Hujjat yuklash | E-Hujjat{% endblock %}
+
+{% block content %}
+<section class="panel form-panel">
+    <h1>Yangi hujjatni ro‘yxatdan o‘tkazish</h1>
+    <p class="muted">Barcha majburiy maydonlarni to‘ldiring.</p>
+
+    <form method="POST"
+          action="{{ url_for('upload_document') }}"
+          enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label for="document_number">Hujjat raqami *</label>
+            <input type="text" id="document_number"
+                   name="document_number" required maxlength="50"
+                   placeholder="Masalan: DOC-2026-001">
+        </div>
+
+        <div class="form-group">
+            <label for="title">Hujjat nomi *</label>
+            <input type="text" id="title" name="title"
+                   required maxlength="200"
+                   placeholder="Masalan: Buyruq № 15">
+        </div>
+
+        <div class="form-group">
+            <label for="owner_name">Mas’ul shaxsning to‘liq ismi *</label>
+            <input type="text" id="owner_name" name="owner_name"
+                   required maxlength="120"
+                   placeholder="Ism va familiya">
+        </div>
+
+        <div class="form-group">
+            <label for="owner_email">Elektron pochta *</label>
+            <input type="email" id="owner_email" name="owner_email"
+                   required maxlength="150"
+                   placeholder="example@email.com">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Hujjat tavsifi</label>
+            <textarea id="description" name="description" rows="4"
+                      placeholder="Hujjat haqida qisqacha ma’lumot"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="file">Hujjat fayli (PDF, DOCX yoki TXT) *</label>
+            <input type="file" id="file" name="file"
+                   accept=".pdf,.docx,.txt" required>
+            <small>Ruxsat etilgan hajm: 16 MB gacha.</small>
+        </div>
+
+        <div class="form-actions">
+            <button class="button" type="submit">
+                Yuklash va ro‘yxatdan o‘tkazish
+            </button>
+            <a class="button secondary" href="{{ url_for('index') }}">
+                Bekor qilish
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}

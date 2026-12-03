@@ -1,0 +1,98 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Hujjat ma’lumotlari | E-Hujjat{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Hujjat ma’lumotlari</h1>
+
+    <div class="detail-grid">
+        <div class="detail-item">
+            <span>Hujjat raqami</span>
+            <strong>{{ document.document_number }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Hujjat nomi</span>
+            <strong>{{ document.title }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Asl fayl nomi</span>
+            <strong>{{ document.original_filename }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Fayl turi</span>
+            <strong>{{ document.file_type|upper }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Mas’ul shaxs</span>
+            <strong>{{ document.owner.full_name }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Elektron pochta</span>
+            <strong>{{ document.owner.email }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Yuklangan vaqt</span>
+            <strong>{{ document.uploaded_at.strftime('%d.%m.%Y %H:%M') }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Tavsif</span>
+            <p>{{ document.description or "Tavsif kiritilmagan" }}</p>
+        </div>
+    </div>
+
+    
+<div class="form-actions">
+    <a class="button"
+       href="{{ url_for('download_document', document_id=document.id) }}">
+        Hujjatni yuklab olish
+    </a>
+
+    <form method="POST"
+          action="{{ url_for('convert_document_to_pdf', document_id=document.id) }}">
+        <button class="button" type="submit">
+            PDF ga aylantirish
+        </button>
+    </form>
+
+    <a class="button secondary" href="{{ url_for('index') }}">
+        Orqaga qaytish
+    </a>
+</div>
+
+</section>
+
+<section class="panel">
+    <h2>Hujjat amallari tarixi</h2>
+
+    {% if document.history %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Amal</th>
+                    <th>Izoh</th>
+                    <th>Sana va vaqt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in document.history|sort(attribute='created_at', reverse=true) %}
+                <tr>
+                    <td>{{ item.action }}</td>
+                    <td>{{ item.details or "-" }}</td>
+                    <td>{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Hozircha amallar tarixi mavjud emas.</p>
+    {% endif %}
+</section>
+{% endblock %}
