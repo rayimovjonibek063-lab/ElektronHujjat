@@ -1,3 +1,4 @@
+
 name: Elektron Hujjat CI
 
 on:
@@ -22,7 +23,7 @@ jobs:
       - name: Kutubxonalarni o'rnatish
         run: pip install -r requirements.txt
 
-       - name: Ma'lumotlar bazasini yaratish
+      - name: Ma'lumotlar bazasini yaratish
         run: flask --app app init-db
 
       - name: Avtomatik testlar
